@@ -1,0 +1,44 @@
+---
+const menu = [
+  { title: "خانه", link: "/" },
+  { title: "پاسخ‌نامه‌ها", link: "/answers" },
+  { title: "دسته‌بندی‌ها", link: "/categories" },
+  { title: "تماس با ما", link: "/contact" }
+];
+---
+
+<header class="header">
+  <div class="logo"><a href="/">کلیدبوک</a></div>
+
+  <nav>
+    {menu.map(item => (
+      <a href={item.link}>{item.title}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1rem 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo a {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-decoration: none;
+}
+nav a {
+  margin-left: 1.2rem;
+  text-decoration: none;
+  color: #374151;
+  font-size: 0.95rem;
+}
+nav a:hover {
+  color: #1e40af;
+}
+</style>

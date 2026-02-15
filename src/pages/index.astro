@@ -1,0 +1,39 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Card from "../components/Card.astro";
+
+const posts = await Astro.glob("../content/answers/*.md");
+---
+
+<MainLayout>
+  <section class="hero">
+    <h1>بانک پاسخ‌نامه کتاب‌های زبان و مدرسه</h1>
+    <p>پاسخ‌نامه‌های معتبر، دسته‌بندی‌شده و قابل جستجو</p>
+  </section>
+
+  <section class="grid">
+    {posts.map(post => (
+      <Card
+        title={post.frontmatter.title}
+        image={post.frontmatter.image}
+        excerpt={post.frontmatter.excerpt}
+        link={post.url}
+      />
+    ))}
+  </section>
+</MainLayout>
+
+<style>
+.hero {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  padding: 3rem 7%;
+  color: #fff;
+  text-align: center;
+}
+.grid {
+  padding: 2.5rem 7%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+}
+</style>

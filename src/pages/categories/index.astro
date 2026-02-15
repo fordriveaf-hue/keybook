@@ -1,0 +1,38 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+const posts = await Astro.glob("../../content/answers/*.md");
+
+// استخراج دسته‌ها
+const categories = [...new Set(posts.map(p => p.frontmatter.category))];
+---
+
+<MainLayout>
+  <section class="cats">
+    <h1>دسته‌بندی‌ها</h1>
+
+    <ul>
+      {categories.map(cat => (
+        <li><a href={`/categories/${cat}`}>{cat}</a></li>
+      ))}
+    </ul>
+  </section>
+</MainLayout>
+
+<style>
+.cats {
+  padding: 2rem 7%;
+}
+.cats ul {
+  list-style: none;
+  padding: 0;
+}
+.cats li {
+  margin: 0.6rem 0;
+}
+.cats a {
+  text-decoration: none;
+  color: #1e3a8a;
+  font-size: 1.1rem;
+}
+</style>

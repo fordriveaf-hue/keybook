@@ -1,0 +1,39 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Card from "../../components/Card.astro";
+
+const posts = await Astro.glob("../../content/answers/*.md");
+
+const category = decodeURIComponent(Astro.params.category);
+
+// فیلتر پست‌های این دسته
+const filtered = posts.filter(p => p.frontmatter.category === category);
+---
+
+<MainLayout>
+  <section class="cat-page">
+    <h1>دسته: {category}</h1>
+
+    <div class="grid">
+      {filtered.map(post => (
+        <Card
+          title={post.frontmatter.title}
+          image={post.frontmatter.image}
+          excerpt={post.frontmatter.excerpt}
+          link={post.url}
+        />
+      ))}
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+.cat-page {
+  padding: 2rem 7%;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+}
+</style>

@@ -1,0 +1,15 @@
+import posts from "../../content/answers/*.md";
+
+export async function get() {
+  const data = posts.map(p => ({
+    title: p.frontmatter.title,
+    excerpt: p.frontmatter.excerpt,
+    category: p.frontmatter.category,
+    image: p.frontmatter.image,
+    url: p.url
+  }));
+
+  return {
+    body: JSON.stringify(data)
+  };
+}

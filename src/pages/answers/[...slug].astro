@@ -1,0 +1,29 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+const post = await Astro.glob("../../content/answers/*.md");
+const current = post.find(p => p.url === Astro.url.pathname);
+---
+
+<MainLayout>
+  <article class="post">
+    <h1>{current.frontmatter.title}</h1>
+    <img src={current.frontmatter.image} alt="" />
+    <div innerHTML={current.compiledContent()} />
+  </article>
+</MainLayout>
+
+<style>
+.post {
+  max-width: 800px;
+  margin: auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 1rem;
+}
+.post img {
+  width: 100%;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+}
+</style>
